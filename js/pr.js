@@ -7,6 +7,13 @@
     var y=scrollY;nav.classList.toggle('solida',y>30);
     nav.classList.toggle('oculta',y>ult&&y>500&&!nav.classList.contains('abierta'));ult=y;
   },{passive:true});
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var tmr,dentro=false,mostrar=function(){nav.classList.add('visible');clearTimeout(tmr);tmr=setTimeout(function(){if(!dentro&&!nav.contains(d.activeElement))nav.classList.remove('visible')},2200)};
+    addEventListener('mousemove',mostrar,{passive:true});
+    nav.addEventListener('mouseenter',function(){dentro=true;mostrar()});
+    nav.addEventListener('mouseleave',function(){dentro=false;mostrar()});
+    nav.addEventListener('focusin',mostrar);
+  }
   var mb=d.querySelector('.menu-btn');
   if(mb)mb.addEventListener('click',function(){var a=nav.classList.toggle('abierta');mb.setAttribute('aria-expanded',a);d.body.style.overflow=a?'hidden':''});
 
