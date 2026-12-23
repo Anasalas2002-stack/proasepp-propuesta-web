@@ -310,3 +310,22 @@ textarea{min-height:150px;resize:vertical}
  .js .nav{transform:translateY(-100%);opacity:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s,background .3s,box-shadow .3s}
  .js .nav.visible{transform:none;opacity:1;background:rgba(246,244,238,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--linea)}
 }
+
+/* blog */
+.pubs{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(50px,5vw,80px) clamp(30px,4vw,64px)}
+.pub{display:flex;flex-direction:column;gap:24px}
+.pub-img{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r);background:var(--papel);border:1px solid var(--linea)}
+.pub-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pub:hover .pub-img img{transform:scale(1.03)}
+.pub-meta{font-size:14px;color:var(--gris);text-transform:uppercase;letter-spacing:.06em;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pub-meta span{font-family:var(--cond);font-weight:800;color:var(--navy);border:1.5px solid var(--navy);border-radius:3px;padding:4px 8px 3px;line-height:1}
+.pub h2{font-family:var(--sans);font-weight:600;text-transform:none;letter-spacing:0;font-size:clamp(22px,1.9vw,30px);line-height:1.22;color:var(--navy);margin:14px 0 12px}
+.pub h2 a{text-decoration:none}
+.pub h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.pub p{max-width:58ch}
+.pub-leer{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-family:var(--cond);font-weight:600;font-size:19px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;color:var(--navy)}
+.pub-leer svg{width:18px;height:18px;transition:transform .3s}
+.pub-leer:hover svg{transform:translateX(4px)}
+.pub.destacada{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(30px,4vw,64px);align-items:center;padding-bottom:clamp(50px,5vw,80px);border-bottom:1px solid var(--linea)}
+.pub.destacada h2{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:clamp(34px,3.4vw,54px);line-height:1}
+@media (max-width:1000px){.pubs{grid-template-columns:1fr}.pub.destacada{grid-template-columns:1fr}}
